@@ -1,0 +1,40 @@
+section{
+    background-color: yellow;
+}
+
+#contact ul {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: .5em;
+}
+
+#main{
+    display: flex;
+}
+
+#cv-desktop{
+    display: none;
+}
+
+@media (min-width: 320px) {
+
+    #main {
+        flex-direction: column;
+    }
+
+    #main > div{
+        align-items: center;
+    }
+}
+
+@media (min-width: 1024px){
+    #cv-desktop{
+        display: block;
+    }
+
+    #cv-mobile{
+        display: none;
+    }
+}
