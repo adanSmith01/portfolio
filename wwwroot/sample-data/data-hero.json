@@ -1,15 +1,31 @@
 {
-  "contact": {
-    "email": "mailto:example@example.com",
-    "instagram": "https://www.instagram.com/example",
-    "linkedin": "https://www.linkedin.com/in/example",
-    "github": "https://www.github.com/example"
-  },
+  "social_media": [
+    {
+      "name": "Email",
+      "link": "mailto:example@example.com",
+      "icon": null
+    },
+    {
+      "name": "Instagram",
+      "link": "https://www.instagram.com/example",
+      "icon": null
+    },
+    {
+      "name": "LinkedIn",
+      "link": "https://www.linkedin.com/in/example",
+      "icon": null
+    },
+    {
+      "name": "GitHub",
+      "link": "https://www.github.com/example",
+      "icon": null
+    }
+  ],
   "name": "Adan Smith Paredes Solorzano",
   "professions": [
     "Software Developer",
     "Data Scientist"
   ],
-  "link_pdf": "https://example.com/cv.pdf",
+  "link_cv": "https://example.com/cv.pdf",
   "link_image": "https://example.com/profile.jpg"
 }

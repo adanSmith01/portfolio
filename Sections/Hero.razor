@@ -1,31 +1,57 @@
-﻿<section>
+﻿@inject HttpClient Http
+
+<section>
     <!--Contact-->
     <div id="contact">
         <ul>
-            <li><a href="mailto:example@example.com">Email</a></li>
-            <li><a href="https://www.instagram.com/example" target="_blank">Instagram</a></li>
-            <li><a href="https://www.linkedin.com/in/example" target="_blank">LinkedIn</a></li>
+            @foreach(var socialMedia in HeroData?.SocialMedia ?? [])
+            {
+                <li><a href="@socialMedia.Link" target="_blank">@socialMedia.Name</a></li>
+            }
         </ul>
     </div>
 
     <!--Main Content Hero-->
     <div id="main">
         <div class="d-flex flex-column">
-            <img src="" alt="Profile Image"/>
-            <a href="#" target="_blank" id="cv-desktop">Download CV</a>
+            <img src="@HeroData?.LinkImage" alt="Profile Image"/>
+            <a href="@HeroData?.LinkCV" target="_blank" id="cv-desktop">Download CV</a>
         </div>
         <div class="d-flex flex-column">
-            <h1>Adan Smith Paredes Solorzano</h1>
+            <h1>@HeroData?.Name</h1>
+            
             <ul>
-                <li>Software Developer</li>
-                <li>Data Scientist</li>
-                <li>Xd</li>
+                @foreach(var profession in HeroData?.Professions ?? [])
+                {
+                    <li>@profession</li>
+                }
             </ul>
-            <a href="#" target="_blank" id="cv-mobile">Download CV</a>
+            <a href="@HeroData?.LinkCV" target="_blank" id="cv-mobile">Download CV</a>
         </div>
     </div>
 </section>
 
 @code {
+    private HeroModel? HeroData;
 
+    protected override async Task OnInitializedAsync()
+    {
+        HeroData = await Http.GetFromJsonAsync<HeroModel>("sample-data/data-hero.json");
+    }
+
+    public class HeroModel
+    {
+        public string? Name { get; set; }
+        public string[] Professions { get; set; } = [];
+        public string? LinkCV { get; set; }
+        public string? LinkImage  { get; set; }
+        public SocialMediaModel[] SocialMedia { get; set; } = [];
+    }
+
+    public class SocialMediaModel
+    {
+        public string? Name { get; set; }
+        public string? Link { get; set; }
+        public string? Icon { get; set; }
+    }
 }
