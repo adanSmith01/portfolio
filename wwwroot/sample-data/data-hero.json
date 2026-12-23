@@ -1,5 +1,5 @@
 {
-  "social_media": [
+  "socialMedia": [
     {
       "name": "Email",
       "link": "mailto:example@example.com",
@@ -26,6 +26,6 @@
     "Software Developer",
     "Data Scientist"
   ],
-  "link_cv": "https://example.com/cv.pdf",
-  "link_image": "https://example.com/profile.jpg"
+  "linkCv": "https://example.com/cv.pdf",
+  "linkImage": "/img/profile.jpg"
 }

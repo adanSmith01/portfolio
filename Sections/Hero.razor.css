@@ -1,5 +1,41 @@
-section{
-    background-color: yellow;
+.mesh {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    background-color: black;
+}
+
+.mesh::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background:
+        radial-gradient(at 20% 25%, #2a9d8f 0, transparent 45%),
+        radial-gradient(at 80% 20%, #7b4fa3 0, transparent 45%),
+        radial-gradient(at 70% 80%, #e76f51 0, transparent 40%),
+        radial-gradient(at 15% 85%, #277da1 0, transparent 50%);
+    animation: drift 8s ease-out infinite alternate;
+}
+
+@keyframes drift {
+    from {
+        transform: translate(-8%, 5%) scale(1);
+    }
+
+    to {
+        transform: translate(8%, -5%) rotate(10deg) scale(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mesh::before { animation: none; }
+}
+
+#contact {
+    padding: 1em;
+    color: white;
 }
 
 #contact ul {
@@ -19,13 +55,21 @@ section{
 }
 
 @media (min-width: 320px) {
-
-    #main {
+    
+    #main{
         flex-direction: column;
+    }
+
+    h1{
+        text-align: center;
     }
 
     #main > div{
         align-items: center;
+    }
+
+    #main > div:first-child img{
+        width: 30%;
     }
 }
 
