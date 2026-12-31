@@ -58,6 +58,8 @@
     
     #main{
         flex-direction: column;
+        margin-top: 25vw;
+        background-color: red;
     }
 
     h1{
@@ -69,7 +71,8 @@
     }
 
     #main > div:first-child img{
-        width: 30%;
+        width: 40%;
+        margin-bottom: 1em;
     }
 }
 
