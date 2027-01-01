@@ -1,5 +1,24 @@
-﻿<h3>AboutMe</h3>
+﻿@inject HttpClient Http
+
+<section>
+    <article>
+        <h2>@Model?.Title</h2>
+        <p>@Model?.Content</p>
+    </article>
+</section>
+
 
 @code {
+    private AboutMeModel? Model;
 
+    protected override async Task OnInitializedAsync()
+    {
+        Model = await Http.GetFromJsonAsync<AboutMeModel>("sample-data/data-aboutme.json");
+    }
+
+    public class AboutMeModel
+    {
+        public string Title { get; set; }
+        public string Content { get; set; }
+    }
 }

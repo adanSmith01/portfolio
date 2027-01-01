@@ -1,0 +1,21 @@
+/* CSS for AboutMe component */
+
+section article:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+h2{
+    margin-top: 1em;
+    font-size: 1.5rem;
+    text-decoration: underline;
+    text-underline-offset: auto;
+}
+
+section article:first-child p{
+    padding: .5em;
+}
+
