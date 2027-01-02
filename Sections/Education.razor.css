@@ -1,0 +1,11 @@
+/* CSS for Education component */
+article{
+    background-color: rgb(128, 128, 128);
+    color: #ffffff;
+    padding: .5em;
+    text-align: justify;
+}
+
+.degree-name{
+
+}
