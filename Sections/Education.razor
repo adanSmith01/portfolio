@@ -1,5 +1,40 @@
-﻿<h3>Education</h3>
+﻿@inject HttpClient Http
+
+<section>
+    <h2>Education</h2>
+    <div class="timeline-box">
+        @if (Model != null)
+        {
+            foreach (var degree in Model.Degrees.OrderByDescending(x => x.DateStart))
+            {
+                string start = degree.DateStart.ToString("Y");
+                string end = degree.DateEnd != null ? degree.DateEnd?.ToString("Y") : "Present";
+                string period = start + " - " + end;
+
+                <article class="content-box">
+                    <p>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar" viewBox="0 0 16 16">
+                            <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
+                        </svg>@period
+                    </p>
+                    <p class="degree-name"><strong>@degree.Name</strong></p>
+                    <p>@degree.Institution</p>
+                </article>
+            }
+        }
+    </div>
+    
+</section>
 
 @code {
+    private EducationModel? Model;
 
+    protected override async Task OnInitializedAsync()
+    {
+        Model = await Http.GetFromJsonAsync<EducationModel>("sample-data/data-education.json");
+    }
+
+    public record EducationModel(string Title, IReadOnlyList<DegreeModel> Degrees);
+
+    public record DegreeModel(string Name, string Institution, DateTime DateStart, DateTime? DateEnd);
 }
